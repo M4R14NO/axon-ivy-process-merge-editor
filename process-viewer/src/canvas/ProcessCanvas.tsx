@@ -1,4 +1,12 @@
-import { Background, Controls, MiniMap, ReactFlow, ReactFlowProvider, type NodeTypes, type EdgeTypes } from '@xyflow/react';
+import {
+  Background,
+  Controls,
+  MiniMap,
+  ReactFlow,
+  ReactFlowProvider,
+  type NodeTypes,
+  type EdgeTypes
+} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { useMemo } from 'react';
 import type { ProcessDocument } from '../model/schema-types';
@@ -7,6 +15,7 @@ import { layoutProcess } from './layout';
 import { ElementNode } from './ElementNode';
 import { ConnectorEdge } from './ConnectorEdge';
 import { LaneNode } from './LaneNode';
+import { EdgeMarkerDefs } from './EdgeMarkerDefs';
 
 const nodeTypes: NodeTypes = { processElement: ElementNode, lane: LaneNode };
 const edgeTypes: EdgeTypes = { connector: ConnectorEdge };
@@ -26,6 +35,7 @@ export function ProcessCanvas({ document, diff, onSelectElement }: ProcessCanvas
 
   return (
     <ReactFlowProvider>
+      <EdgeMarkerDefs />
       <ReactFlow
         nodes={nodes}
         edges={edges}
